@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Security Advies</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
+    header {
+      background: #1f4e79;
+      color: white;
+      padding: 25px;
+      text-align: center;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 30px;
+    }
+    h2 {
+      color: #1f4e79;
+    }
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+    }
+    .button {
+      background: #1f4e79;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .button:hover {
+      background: #163a5a;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 5px;
+      margin-bottom: 30px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    footer {
+      background: #1f4e79;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>AI Security Advies</h1>
+  <p>Intelligente beveiligingsinzichten voor bedrijven</p>
+</header>
+
+<div class="container">
+
+  <!-- Zoekfunctie -->
+  <div class="card">
+    <h2>Waarmee kunnen wij u helpen?</h2>
+    <input type="text" id="searchInput" placeholder="Zoek op uw probleem (bijv. datalek, toegang, training)">
+    <button class="button" onclick="searchService()">Zoeken</button>
+    <div id="searchResults"></div>
+  </div>
+
+  <!-- Security Scan -->
+  <div class="card">
+    <h2>AI Security Scan</h2>
+    <p>Beantwoord enkele vragen en ontvang direct een beveiligingsadvies.</p>
+
+    <select id="q1"><option value="0">Gebruiken medewerkers sterke wachtwoorden?</option><option value="1">Nee</option><option value="0">Ja</option></select>
+    <select id="q2"><option value="0">Is er een incidentprotocol?</option><option value="1">Nee</option><option value="0">Ja</option></select>
+    <select id="q3"><option value="0">Worden medewerkers getraind?</option><option value="1">Nee</option><option value="0">Ja</option></select>
+    <select id="q4"><option value="0">Is toegangsbeheer geregeld?</option><option value="1">Nee</option><option value="0">Ja</option></select>
+
+    <button class="button" onclick="generateReport()">Genereer PDF Rapport</button>
+    <p id="scanResult"></p>
+  </div>
+
+  <!-- AI Assistent -->
+  <div class="card">
+    <h2>AI Beveiligingsassistent</h2>
+    <input type="text" id="chatInput" placeholder="Stel uw vraag over beveiliging">
+    <button class="button" onclick="chat()">Verstuur</button>
+    <p id="chatOutput"></p>
+  </div>
+
+  <!-- Contact -->
+  <div class="card">
+    <h2>Contact</h2>
+    <p>Wilt u persoonlijk advies? Neem gerust contact met ons op.</p>
+    <button class="button" onclick="alert('Contactfunctie volgt binnenkort')">Neem contact op</button>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 AI Security Advies – Alle rechten voorbehouden
+</footer>
+
+<script>
+  const services = [
+    { keywords: ["datalek","incident"], text: "Incident response & datalek advies." },
+    { keywords: ["toegang","rechten"], text: "Toegangsbeheer en autorisatie advies." },
+    { keywords: ["training","medewerkers"], text: "Security awareness training." },
+    { keywords: ["camera","alarm"], text: "Fysieke beveiliging en toezicht." }
+  ];
+
+  function searchService() {
+    const input = document.getElementById("searchInput").value.toLowerCase();
+    const results = document.getElementById("searchResults");
+    results.innerHTML = "";
+    let found = false;
+
+    services.forEach(s => {
+      s.keywords.forEach(k => {
+        if (input.includes(k)) {
+          results.innerHTML += `<p><strong>Dienst:</strong> ${s.text}</p>`;
+          found = true;
+        }
+      });
+    });
+
+    if (!found) {
+      results.innerHTML = "<p>Geen match gevonden. Neem contact met ons op voor maatwerk.</p>";
+    }
+  }
+
+  function generateReport() {
+    const score =
+      Number(q1.value) +
+      Number(q2.value) +
+      Number(q3.value) +
+      Number(q4.value);
+
+    let risk = score >= 3 ? "Hoog" : score == 2 ? "Middel" : "Laag";
+    document.getElementById("scanResult").innerText = `Risiconiveau: ${risk}`;
+
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF();
+    pdf.text("AI Security Scan Rapport", 20, 20);
+    pdf.text(`Risiconiveau: ${risk}`, 20, 35);
+    pdf.text("Aanbevelingen:", 20, 50);
+    pdf.text("- Verbeter toegangsbeheer", 20, 60);
+    pdf.text("- Train medewerkers regelmatig", 20, 70);
+    pdf.text("- Zorg voor duidelijke incidentprocedures", 20, 80);
+    pdf.save("AI_Security_Rapport.pdf");
+  }
+
+  function chat() {
+    const q = document.getElementById("chatInput").value.toLowerCase();
+    let a = "Neem contact op voor een persoonlijk advies.";
+    if (q.includes("datalek")) a = "Zorg voor een incidentplan en snelle meldingsprocedure.";
+    if (q.includes("wachtwoord")) a = "Gebruik een wachtwoordmanager en MFA.";
+    document.getElementById("chatOutput").innerText = a;
+  }
+</script>
+
+</body>
+</html>
